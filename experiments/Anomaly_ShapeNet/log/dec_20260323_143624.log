@@ -1,0 +1,252 @@
+[2026-03-23 14:36:24,700][   train_val.py][line:  67][    INFO] args: Namespace(config='experiments/Anomaly_ShapeNet/config.yaml', evaluate=True)
+[2026-03-23 14:36:24,700][   train_val.py][line:  68][    INFO] config: {'criterion': [{'kwargs': {'weight': 1.0},
+                'name': 'FeatureMSELoss',
+                'type': 'FeatureMSELoss'}],
+ 'dataset': {'batch_size': 1,
+             'data_dir': 'D:/Multi-category/MC3D-AD-main/Anomaly-shapeNet',
+             'test': {'meta_file': 'D:/Multi-category/MC3D-AD-main/data/Anomaly_shapeNet/test.json'},
+             'train': {'meta_file': 'D:/Multi-category/MC3D-AD-main/data/Anomaly_shapeNet/train.json'},
+             'type': 'custom',
+             'workers': 1},
+ 'evaluator': {'eval_dir': 'experiments/Anomaly_ShapeNet\\result',
+               'key_metric': 'mean_pixel-AUROC_auc',
+               'metrics': {'auc': [{'name': 'std'},
+                                   {'kwargs': {'avgpool_size': [16, 16]},
+                                    'name': 'max'},
+                                   {'name': 'pixel'}]},
+               'save_dir': 'result'},
+ 'exp_path': 'experiments/Anomaly_ShapeNet',
+ 'frozen_layers': ['backbone'],
+ 'log_path': 'experiments/Anomaly_ShapeNet\\log/',
+ 'net': [{'frozen': True,
+          'kwargs': {'checkpoint_path': 'D:/Multi-category/MC3D-AD-main/pretrain_ckp/modelnet_8k.pth',
+                     'data_dir': 'D:/Multi-category/MC3D-AD-main/Anomaly-shapeNet',
+                     'group_size': 128,
+                     'num_group': 1024,
+                     'outlayers': [1, 2, 3, 4],
+                     'pretrained': True},
+          'name': 'backbone',
+          'type': 'models.backbones.pointmae'},
+         {'kwargs': {'activation': 'relu',
+                     'cls_num': 40,
+                     'dim_feedforward': 1024,
+                     'dropout': 0.1,
+                     'feature_jitter': {'prob': 1.0, 'scale': 20.0},
+                     'feature_size': 1024,
+                     'hidden_dim': 256,
+                     'initializer': {'method': 'xavier_uniform'},
+                     'inplanes': 384,
+                     'k': 5,
+                     'mask_ratio': 0.4,
+                     'neighbor_mask': {'mask': [True, True, True],
+                                       'neighbor_size': [32, 32]},
+                     'nhead': 8,
+                     'normalize_before': False,
+                     'num_decoder_layers': 4,
+                     'num_encoder_layers': 4},
+          'name': 'reconstruction',
+          'prev': 'backbone',
+          'type': 'models.reconstructions.UniAD'}],
+ 'port': 11112,
+ 'random_seed': 42,
+ 'save_path': 'experiments/Anomaly_ShapeNet\\checkpoints/',
+ 'saver': {'always_save': True,
+           'auto_resume': True,
+           'load_path': 'checkpoints/ckpt.pth.tar',
+           'log_dir': 'log/',
+           'save_dir': 'checkpoints/'},
+ 'trainer': {'clip_max_norm': 0.1,
+             'lr_scheduler': {'kwargs': {'gamma': 0.1, 'step_size': 800},
+                              'type': 'StepLR'},
+             'max_epoch': 100,
+             'optimizer': {'kwargs': {'betas': [0.9, 0.999],
+                                      'lr': 0.0001,
+                                      'weight_decay': 0.0001},
+                           'type': 'AdamW'},
+             'print_freq_step': 10,
+             'tb_freq_step': 1,
+             'val_freq_epoch': 100},
+ 'version': 'v1.0.0'}
+[2026-03-23 14:36:25,061][   train_val.py][line:  88][    INFO] Layers: ['backbone', 'reconstruction']
+[2026-03-23 14:36:25,061][   train_val.py][line:  89][    INFO] Active layers: ['reconstruction']
+[2026-03-23 14:36:25,061][   train_val.py][line: 107][    INFO] => Auto resume from experiments/Anomaly_ShapeNet\checkpoints/ckpt.pth.tar
+[2026-03-23 14:36:25,485][   train_val.py][line: 113][    INFO] => Resume done: epoch=1000, best_metric=0.8541617820214789
+[2026-03-23 14:36:25,487][custom_dataset.py][line:  24][    INFO] building CustomDataset from: D:/Multi-category/MC3D-AD-main/data/Anomaly_shapeNet/train.json
+[2026-03-23 14:36:25,487][custom_dataset.py][line:  24][    INFO] building CustomDataset from: D:/Multi-category/MC3D-AD-main/data/Anomaly_shapeNet/test.json
+[2026-03-23 14:36:36,234][   train_val.py][line: 224][    INFO] Test: [10/1312]	Time 0.537 (1.074)
+[2026-03-23 14:36:42,316][   train_val.py][line: 224][    INFO] Test: [20/1312]	Time 0.517 (0.841)
+[2026-03-23 14:36:47,979][   train_val.py][line: 224][    INFO] Test: [30/1312]	Time 0.542 (0.749)
+[2026-03-23 14:36:54,358][   train_val.py][line: 224][    INFO] Test: [40/1312]	Time 0.542 (0.722)
+[2026-03-23 14:37:00,307][   train_val.py][line: 224][    INFO] Test: [50/1312]	Time 0.699 (0.696)
+[2026-03-23 14:37:06,406][   train_val.py][line: 224][    INFO] Test: [60/1312]	Time 0.566 (0.682)
+[2026-03-23 14:37:12,413][   train_val.py][line: 224][    INFO] Test: [70/1312]	Time 0.744 (0.670)
+[2026-03-23 14:37:17,936][   train_val.py][line: 224][    INFO] Test: [80/1312]	Time 0.480 (0.656)
+[2026-03-23 14:37:23,612][   train_val.py][line: 224][    INFO] Test: [90/1312]	Time 0.525 (0.646)
+[2026-03-23 14:37:29,252][   train_val.py][line: 224][    INFO] Test: [100/1312]	Time 0.557 (0.638)
+[2026-03-23 14:37:34,558][   train_val.py][line: 224][    INFO] Test: [110/1312]	Time 0.526 (0.628)
+[2026-03-23 14:37:40,577][   train_val.py][line: 224][    INFO] Test: [120/1312]	Time 0.537 (0.626)
+[2026-03-23 14:37:46,335][   train_val.py][line: 224][    INFO] Test: [130/1312]	Time 0.512 (0.622)
+[2026-03-23 14:37:52,083][   train_val.py][line: 224][    INFO] Test: [140/1312]	Time 0.778 (0.618)
+[2026-03-23 14:37:57,391][   train_val.py][line: 224][    INFO] Test: [150/1312]	Time 0.541 (0.613)
+[2026-03-23 14:38:03,019][   train_val.py][line: 224][    INFO] Test: [160/1312]	Time 0.499 (0.610)
+[2026-03-23 14:38:08,663][   train_val.py][line: 224][    INFO] Test: [170/1312]	Time 0.492 (0.607)
+[2026-03-23 14:38:14,253][   train_val.py][line: 224][    INFO] Test: [180/1312]	Time 0.535 (0.604)
+[2026-03-23 14:38:20,457][   train_val.py][line: 224][    INFO] Test: [190/1312]	Time 0.704 (0.605)
+[2026-03-23 14:38:25,750][   train_val.py][line: 224][    INFO] Test: [200/1312]	Time 0.520 (0.601)
+[2026-03-23 14:38:31,144][   train_val.py][line: 224][    INFO] Test: [210/1312]	Time 0.640 (0.598)
+[2026-03-23 14:38:37,127][   train_val.py][line: 224][    INFO] Test: [220/1312]	Time 0.481 (0.598)
+[2026-03-23 14:38:42,864][   train_val.py][line: 224][    INFO] Test: [230/1312]	Time 0.543 (0.597)
+[2026-03-23 14:38:48,635][   train_val.py][line: 224][    INFO] Test: [240/1312]	Time 0.559 (0.596)
+[2026-03-23 14:38:53,933][   train_val.py][line: 224][    INFO] Test: [250/1312]	Time 0.557 (0.594)
+[2026-03-23 14:38:59,443][   train_val.py][line: 224][    INFO] Test: [260/1312]	Time 0.526 (0.592)
+[2026-03-23 14:39:05,211][   train_val.py][line: 224][    INFO] Test: [270/1312]	Time 0.461 (0.592)
+[2026-03-23 14:39:11,489][   train_val.py][line: 224][    INFO] Test: [280/1312]	Time 0.560 (0.593)
+[2026-03-23 14:39:17,317][   train_val.py][line: 224][    INFO] Test: [290/1312]	Time 0.569 (0.592)
+[2026-03-23 14:39:23,185][   train_val.py][line: 224][    INFO] Test: [300/1312]	Time 0.551 (0.592)
+[2026-03-23 14:39:29,600][   train_val.py][line: 224][    INFO] Test: [310/1312]	Time 0.555 (0.594)
+[2026-03-23 14:39:35,838][   train_val.py][line: 224][    INFO] Test: [320/1312]	Time 0.600 (0.595)
+[2026-03-23 14:39:41,495][   train_val.py][line: 224][    INFO] Test: [330/1312]	Time 0.455 (0.594)
+[2026-03-23 14:39:46,803][   train_val.py][line: 224][    INFO] Test: [340/1312]	Time 0.532 (0.592)
+[2026-03-23 14:39:52,589][   train_val.py][line: 224][    INFO] Test: [350/1312]	Time 0.521 (0.592)
+[2026-03-23 14:39:58,289][   train_val.py][line: 224][    INFO] Test: [360/1312]	Time 0.535 (0.591)
+[2026-03-23 14:40:03,982][   train_val.py][line: 224][    INFO] Test: [370/1312]	Time 0.475 (0.591)
+[2026-03-23 14:40:09,907][   train_val.py][line: 224][    INFO] Test: [380/1312]	Time 0.744 (0.591)
+[2026-03-23 14:40:19,337][   train_val.py][line: 224][    INFO] Test: [390/1312]	Time 0.960 (0.600)
+[2026-03-23 14:40:24,875][   train_val.py][line: 224][    INFO] Test: [400/1312]	Time 0.554 (0.598)
+[2026-03-23 14:40:30,861][   train_val.py][line: 224][    INFO] Test: [410/1312]	Time 0.715 (0.598)
+[2026-03-23 14:40:36,480][   train_val.py][line: 224][    INFO] Test: [420/1312]	Time 0.541 (0.598)
+[2026-03-23 14:40:41,703][   train_val.py][line: 224][    INFO] Test: [430/1312]	Time 0.491 (0.596)
+[2026-03-23 14:40:46,954][   train_val.py][line: 224][    INFO] Test: [440/1312]	Time 0.506 (0.594)
+[2026-03-23 14:40:53,072][   train_val.py][line: 224][    INFO] Test: [450/1312]	Time 0.575 (0.595)
+[2026-03-23 14:40:58,821][   train_val.py][line: 224][    INFO] Test: [460/1312]	Time 0.454 (0.594)
+[2026-03-23 14:41:04,468][   train_val.py][line: 224][    INFO] Test: [470/1312]	Time 0.517 (0.594)
+[2026-03-23 14:41:10,272][   train_val.py][line: 224][    INFO] Test: [480/1312]	Time 0.567 (0.593)
+[2026-03-23 14:41:16,394][   train_val.py][line: 224][    INFO] Test: [490/1312]	Time 0.489 (0.594)
+[2026-03-23 14:41:21,681][   train_val.py][line: 224][    INFO] Test: [500/1312]	Time 0.610 (0.592)
+[2026-03-23 14:41:27,320][   train_val.py][line: 224][    INFO] Test: [510/1312]	Time 0.465 (0.592)
+[2026-03-23 14:41:32,843][   train_val.py][line: 224][    INFO] Test: [520/1312]	Time 0.552 (0.591)
+[2026-03-23 14:41:38,393][   train_val.py][line: 224][    INFO] Test: [530/1312]	Time 0.728 (0.590)
+[2026-03-23 14:41:44,350][   train_val.py][line: 224][    INFO] Test: [540/1312]	Time 0.684 (0.590)
+[2026-03-23 14:41:50,126][   train_val.py][line: 224][    INFO] Test: [550/1312]	Time 0.459 (0.590)
+[2026-03-23 14:41:55,183][   train_val.py][line: 224][    INFO] Test: [560/1312]	Time 0.535 (0.589)
+[2026-03-23 14:42:00,496][   train_val.py][line: 224][    INFO] Test: [570/1312]	Time 0.528 (0.588)
+[2026-03-23 14:42:06,394][   train_val.py][line: 224][    INFO] Test: [580/1312]	Time 0.646 (0.588)
+[2026-03-23 14:42:11,598][   train_val.py][line: 224][    INFO] Test: [590/1312]	Time 0.523 (0.587)
+[2026-03-23 14:42:17,000][   train_val.py][line: 224][    INFO] Test: [600/1312]	Time 0.465 (0.586)
+[2026-03-23 14:42:22,948][   train_val.py][line: 224][    INFO] Test: [610/1312]	Time 0.548 (0.586)
+[2026-03-23 14:42:28,110][   train_val.py][line: 224][    INFO] Test: [620/1312]	Time 0.478 (0.585)
+[2026-03-23 14:42:34,113][   train_val.py][line: 224][    INFO] Test: [630/1312]	Time 0.523 (0.585)
+[2026-03-23 14:42:39,971][   train_val.py][line: 224][    INFO] Test: [640/1312]	Time 0.480 (0.585)
+[2026-03-23 14:42:46,142][   train_val.py][line: 224][    INFO] Test: [650/1312]	Time 0.528 (0.586)
+[2026-03-23 14:42:51,286][   train_val.py][line: 224][    INFO] Test: [660/1312]	Time 0.549 (0.585)
+[2026-03-23 14:42:56,751][   train_val.py][line: 224][    INFO] Test: [670/1312]	Time 0.477 (0.584)
+[2026-03-23 14:43:03,316][   train_val.py][line: 224][    INFO] Test: [680/1312]	Time 0.755 (0.585)
+[2026-03-23 14:43:09,060][   train_val.py][line: 224][    INFO] Test: [690/1312]	Time 0.540 (0.585)
+[2026-03-23 14:43:14,471][   train_val.py][line: 224][    INFO] Test: [700/1312]	Time 0.501 (0.584)
+[2026-03-23 14:43:19,883][   train_val.py][line: 224][    INFO] Test: [710/1312]	Time 0.556 (0.584)
+[2026-03-23 14:43:25,661][   train_val.py][line: 224][    INFO] Test: [720/1312]	Time 0.695 (0.584)
+[2026-03-23 14:43:31,273][   train_val.py][line: 224][    INFO] Test: [730/1312]	Time 0.489 (0.583)
+[2026-03-23 14:43:37,066][   train_val.py][line: 224][    INFO] Test: [740/1312]	Time 0.516 (0.583)
+[2026-03-23 14:43:43,080][   train_val.py][line: 224][    INFO] Test: [750/1312]	Time 0.533 (0.583)
+[2026-03-23 14:43:49,360][   train_val.py][line: 224][    INFO] Test: [760/1312]	Time 0.503 (0.584)
+[2026-03-23 14:43:55,861][   train_val.py][line: 224][    INFO] Test: [770/1312]	Time 0.684 (0.585)
+[2026-03-23 14:44:00,919][   train_val.py][line: 224][    INFO] Test: [780/1312]	Time 0.503 (0.584)
+[2026-03-23 14:44:06,636][   train_val.py][line: 224][    INFO] Test: [790/1312]	Time 0.534 (0.584)
+[2026-03-23 14:44:12,315][   train_val.py][line: 224][    INFO] Test: [800/1312]	Time 0.546 (0.584)
+[2026-03-23 14:44:18,265][   train_val.py][line: 224][    INFO] Test: [810/1312]	Time 0.695 (0.584)
+[2026-03-23 14:44:24,200][   train_val.py][line: 224][    INFO] Test: [820/1312]	Time 0.632 (0.584)
+[2026-03-23 14:44:29,601][   train_val.py][line: 224][    INFO] Test: [830/1312]	Time 0.500 (0.583)
+[2026-03-23 14:44:35,722][   train_val.py][line: 224][    INFO] Test: [840/1312]	Time 0.532 (0.584)
+[2026-03-23 14:44:40,951][   train_val.py][line: 224][    INFO] Test: [850/1312]	Time 0.487 (0.583)
+[2026-03-23 14:44:46,592][   train_val.py][line: 224][    INFO] Test: [860/1312]	Time 0.535 (0.583)
+[2026-03-23 14:44:51,749][   train_val.py][line: 224][    INFO] Test: [870/1312]	Time 0.513 (0.582)
+[2026-03-23 14:44:57,340][   train_val.py][line: 224][    INFO] Test: [880/1312]	Time 0.609 (0.582)
+[2026-03-23 14:45:02,803][   train_val.py][line: 224][    INFO] Test: [890/1312]	Time 0.559 (0.581)
+[2026-03-23 14:45:08,219][   train_val.py][line: 224][    INFO] Test: [900/1312]	Time 0.542 (0.581)
+[2026-03-23 14:45:13,685][   train_val.py][line: 224][    INFO] Test: [910/1312]	Time 0.539 (0.580)
+[2026-03-23 14:45:19,524][   train_val.py][line: 224][    INFO] Test: [920/1312]	Time 0.571 (0.580)
+[2026-03-23 14:45:25,204][   train_val.py][line: 224][    INFO] Test: [930/1312]	Time 0.536 (0.580)
+[2026-03-23 14:45:31,100][   train_val.py][line: 224][    INFO] Test: [940/1312]	Time 0.496 (0.580)
+[2026-03-23 14:45:37,159][   train_val.py][line: 224][    INFO] Test: [950/1312]	Time 0.591 (0.581)
+[2026-03-23 14:45:42,898][   train_val.py][line: 224][    INFO] Test: [960/1312]	Time 0.517 (0.581)
+[2026-03-23 14:45:48,364][   train_val.py][line: 224][    INFO] Test: [970/1312]	Time 0.534 (0.580)
+[2026-03-23 14:45:53,787][   train_val.py][line: 224][    INFO] Test: [980/1312]	Time 0.731 (0.580)
+[2026-03-23 14:45:59,374][   train_val.py][line: 224][    INFO] Test: [990/1312]	Time 0.524 (0.580)
+[2026-03-23 14:46:05,073][   train_val.py][line: 224][    INFO] Test: [1000/1312]	Time 0.603 (0.580)
+[2026-03-23 14:46:10,907][   train_val.py][line: 224][    INFO] Test: [1010/1312]	Time 0.825 (0.580)
+[2026-03-23 14:46:16,720][   train_val.py][line: 224][    INFO] Test: [1020/1312]	Time 0.544 (0.580)
+[2026-03-23 14:46:22,149][   train_val.py][line: 224][    INFO] Test: [1030/1312]	Time 0.546 (0.579)
+[2026-03-23 14:46:27,606][   train_val.py][line: 224][    INFO] Test: [1040/1312]	Time 0.524 (0.579)
+[2026-03-23 14:46:33,019][   train_val.py][line: 224][    INFO] Test: [1050/1312]	Time 0.512 (0.579)
+[2026-03-23 14:46:38,481][   train_val.py][line: 224][    INFO] Test: [1060/1312]	Time 0.487 (0.578)
+[2026-03-23 14:46:43,927][   train_val.py][line: 224][    INFO] Test: [1070/1312]	Time 0.520 (0.578)
+[2026-03-23 14:46:49,714][   train_val.py][line: 224][    INFO] Test: [1080/1312]	Time 0.548 (0.578)
+[2026-03-23 14:46:55,403][   train_val.py][line: 224][    INFO] Test: [1090/1312]	Time 0.543 (0.578)
+[2026-03-23 14:47:00,961][   train_val.py][line: 224][    INFO] Test: [1100/1312]	Time 0.517 (0.578)
+[2026-03-23 14:47:06,471][   train_val.py][line: 224][    INFO] Test: [1110/1312]	Time 0.748 (0.577)
+[2026-03-23 14:47:12,396][   train_val.py][line: 224][    INFO] Test: [1120/1312]	Time 0.780 (0.578)
+[2026-03-23 14:47:18,606][   train_val.py][line: 224][    INFO] Test: [1130/1312]	Time 0.547 (0.578)
+[2026-03-23 14:47:24,344][   train_val.py][line: 224][    INFO] Test: [1140/1312]	Time 0.530 (0.578)
+[2026-03-23 14:47:30,116][   train_val.py][line: 224][    INFO] Test: [1150/1312]	Time 0.471 (0.578)
+[2026-03-23 14:47:35,440][   train_val.py][line: 224][    INFO] Test: [1160/1312]	Time 0.520 (0.578)
+[2026-03-23 14:47:41,428][   train_val.py][line: 224][    INFO] Test: [1170/1312]	Time 0.554 (0.578)
+[2026-03-23 14:47:47,131][   train_val.py][line: 224][    INFO] Test: [1180/1312]	Time 0.561 (0.578)
+[2026-03-23 14:47:52,465][   train_val.py][line: 224][    INFO] Test: [1190/1312]	Time 0.756 (0.577)
+[2026-03-23 14:47:57,946][   train_val.py][line: 224][    INFO] Test: [1200/1312]	Time 0.554 (0.577)
+[2026-03-23 14:48:03,310][   train_val.py][line: 224][    INFO] Test: [1210/1312]	Time 0.495 (0.577)
+[2026-03-23 14:48:08,845][   train_val.py][line: 224][    INFO] Test: [1220/1312]	Time 0.543 (0.577)
+[2026-03-23 14:48:14,265][   train_val.py][line: 224][    INFO] Test: [1230/1312]	Time 0.713 (0.576)
+[2026-03-23 14:48:19,762][   train_val.py][line: 224][    INFO] Test: [1240/1312]	Time 0.498 (0.576)
+[2026-03-23 14:48:25,176][   train_val.py][line: 224][    INFO] Test: [1250/1312]	Time 0.557 (0.576)
+[2026-03-23 14:48:31,569][   train_val.py][line: 224][    INFO] Test: [1260/1312]	Time 0.528 (0.576)
+[2026-03-23 14:48:37,022][   train_val.py][line: 224][    INFO] Test: [1270/1312]	Time 0.513 (0.576)
+[2026-03-23 14:48:42,682][   train_val.py][line: 224][    INFO] Test: [1280/1312]	Time 0.536 (0.576)
+[2026-03-23 14:48:48,879][   train_val.py][line: 224][    INFO] Test: [1290/1312]	Time 0.644 (0.576)
+[2026-03-23 14:48:54,720][   train_val.py][line: 224][    INFO] Test: [1300/1312]	Time 0.583 (0.576)
+[2026-03-23 14:49:00,066][   train_val.py][line: 224][    INFO] Test: [1310/1312]	Time 0.530 (0.576)
+[2026-03-23 14:49:01,550][   train_val.py][line: 228][    INFO] Gathering final results ...
+[2026-03-23 14:49:01,550][   train_val.py][line: 229][    INFO]  * Loss 1.33331	total_num=1312
+[2026-03-23 14:50:01,435][ eval_helper.py][line: 300][    INFO] 
+|   clsname   |  cls-ACC  |  obj-AUROC  |  pixel-AUROC  |
+|:-----------:|:---------:|:-----------:|:-------------:|
+|    bowl0    |     0     |     0.7     |   0.491087    |
+|    vase2    |     0     |  0.804762   |   0.435654    |
+|  headset1   |     0     |  0.814286   |   0.503513    |
+|    jar0     |     0     |  0.909524   |   0.437975    |
+|  ashtray0   |     0     |  0.690476   |   0.466474    |
+|    vase1    |     0     |  0.747619   |   0.597351    |
+|   bucket1   |     0     |  0.542857   |   0.481532    |
+|    cup0     |     0     |  0.766667   |   0.486725    |
+|    tap1     |     0     |  0.792593   |   0.566371    |
+|    bowl2    |     0     |     0.7     |   0.559424    |
+|   helmet0   |     0     |  0.576812   |    0.39126    |
+|   shelf0    |     0     |  0.576812   |   0.461066    |
+|    bowl3    |     0     |  0.833333   |   0.538086    |
+|   eraser0   |     0     |   0.72381   |    0.48839    |
+| microphone0 |     0     |  0.828571   |   0.449916    |
+|    cap4     |     0     |  0.684211   |   0.552581    |
+|   helmet2   |     0     |  0.672464   |   0.427574    |
+|  headset0   |     0     |  0.471111   |   0.441344    |
+|    bag0     |     0     |  0.714286   |   0.393845    |
+|   bottle0   | 0.655172  |  0.904762   |   0.502646    |
+|   bottle1   |     0     |  0.870175   |   0.434223    |
+|    bowl1    |     0     |  0.655556   |   0.495675    |
+|    cap3     |     0     |  0.810526   |   0.514639    |
+|    vase5    |     0     |  0.657143   |   0.497168    |
+|    bowl4    | 0.0909091 |  0.725926   |   0.586701    |
+|    tap0     |     0     |  0.781818   |   0.486065    |
+|    vase3    |     0     |  0.690909   |   0.582839    |
+|    vase7    |     0     |  0.704762   |   0.335612    |
+|    bowl5    |     0     |   0.74386   |   0.396233    |
+|   helmet1   |     0     |  0.909524   |    0.46432    |
+|    vase4    |     0     |  0.878788   |   0.557292    |
+|    cup1     |     0     |  0.833333   |   0.504775    |
+|    vase9    |     0     |  0.787879   |   0.461702    |
+|   helmet3   |     0     |  0.951515   |   0.435219    |
+|    cap0     | 0.151515  |  0.644444   |   0.422324    |
+|    vase0    |     0     |   0.7625    |   0.580162    |
+|    vase8    |     0     |  0.742424   |   0.590804    |
+|    cap5     |     0     |   0.74386   |   0.456991    |
+|   bucket0   |     0     |  0.688889   |   0.374315    |
+|   bottle3   |     0     |  0.885714   |   0.492982    |
+|    mean     | 0.0224399 |  0.748112   |   0.483571    |
